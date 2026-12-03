@@ -1,0 +1,8 @@
+00:00.00  Meet SofiaCare, the diabetes companion helping adolescents make daily decisions with clarity and confidence.
+00:06.70  When glucose falls, Sofia sees the next safe action and a clear emergency boundary.
+00:12.30  Meals and daily context are logged in seconds, without calculating insulin doses.
+00:17.40  Fourteen-day patterns create focused clinical conversations.
+00:21.30  Care plans unite skills, contacts and progress.
+00:24.80  Granular sharing keeps Sofia informed and in control.
+00:28.80  Clinicians see concise flags, without implying continuous surveillance.
+00:33.25  SofiaCare unites safety, autonomy and care. A functional prototype using synthetic data only.

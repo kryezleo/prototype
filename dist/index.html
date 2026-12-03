@@ -11,7 +11,7 @@
   <aside class="sidebar" aria-label="Primary navigation">
     <div class="brand"><b>S</b><span>SofiaCare<small>prototype</small></span></div>
     <nav id="nav">
-      <button class="nav active" data-view="today"><i>⌂</i>Today</button>
+      <button class="nav active" data-view="today" aria-current="page"><i>⌂</i>Today</button>
       <button class="nav" data-view="log"><i>＋</i>Log</button>
       <button class="nav" data-view="insights"><i>↗</i>Insights</button>
       <button class="nav" data-view="plan"><i>✓</i>Care plan</button>
@@ -23,49 +23,49 @@
   <div class="workspace">
     <header class="topbar">
       <div><p class="eyebrow">Monday · school day</p><h1 id="title">Good morning, Sofia</h1></div>
-      <div class="top-actions"><button class="ghost" id="scenario-btn" aria-expanded="false">Demo scenario ▾</button><button class="avatar" aria-label="Profile">SM</button></div>
+      <div class="top-actions"><button class="ghost" id="scenario-btn" aria-expanded="false">Demo scenario ▾</button><span class="avatar" role="img" aria-label="Sofia Martinez profile">SM</span></div>
       <div class="scenario-menu" id="scenario-menu" hidden>
         <button data-scenario="steady">Steady glucose</button><button data-scenario="low">Low glucose</button><button data-scenario="high">Persistent high</button><button data-scenario="offline">Sensor offline</button>
       </div>
     </header>
     <main id="main" tabindex="-1">
       <section class="view active" id="today-view">
-        <div class="status" id="status" role="status"><span class="status-icon">✓</span><div><strong id="status-label">In target</strong><small id="status-copy">Latest reading 2 minutes ago</small></div><button class="link-btn" id="status-action">What should I do?</button></div>
+        <div class="status" id="status" role="status"><span class="status-icon" id="status-icon" aria-hidden="true">✓</span><div><strong id="status-label">In target</strong><small id="status-copy">Latest reading 2 minutes ago</small></div><button class="link-btn" id="status-action">What should I do?</button></div>
         <div class="dashboard">
           <article class="card glucose-card">
             <div class="card-head"><div><p class="eyebrow">Glucose now</p><div class="glucose"><span id="glucose">6.7</span><small>mmol/L</small><span id="arrow">→</span></div></div><span class="pill" id="pill">TARGET</span></div>
             <svg id="chart" role="img" aria-label="Synthetic glucose trend over six hours" viewBox="0 0 640 220" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36a38f" stop-opacity=".34"/><stop offset="1" stop-color="#36a38f" stop-opacity=".02"/></linearGradient></defs><rect class="target" x="0" y="66" width="640" height="86" rx="12"/><line x1="0" y1="66" x2="640" y2="66"/><line x1="0" y1="152" x2="640" y2="152"/><path id="area-path" class="area-path"/><path id="line-path" class="line-path"/><circle id="dot" r="7"/></svg>
             <div class="axis"><span>06:00</span><span>08:00</span><span>10:00</span><span>Now</span></div>
-            <div class="metrics"><div><small>Time in range</small><strong>76%</strong></div><div><small>Sensor</small><strong id="sensor">Connected</strong></div><div><small>Next check</small><strong>Automatic</strong></div></div>
+            <div class="metrics"><div><small>Time in range</small><strong>76%</strong></div><div><small>Sensor</small><strong id="sensor">Connected</strong></div><div><small>Next check</small><strong id="next-check">Demo only</strong></div></div>
           </article>
-          <article class="card next"><p class="eyebrow">Next step</p><h2>Lunch at 12:15</h2><p>Log carbohydrates and follow your prescribed insulin plan. This prototype does not calculate doses.</p><button class="primary" data-open-log="Meal">Log meal</button><button class="secondary" data-view-link="plan">View my plan</button></article>
+          <article class="card next"><p class="eyebrow">Next step</p><h2 id="next-step-title">Lunch at 12:15</h2><p id="next-step-copy">Log carbohydrates and follow your prescribed insulin plan. This prototype does not calculate doses.</p><button class="primary" id="next-action">Log meal</button><button class="secondary" data-view-link="plan">View my plan</button></article>
           <article class="card quick"><p class="eyebrow">Quick log</p><h2>Add context</h2><div class="quick-grid"><button data-open-log="Meal"><b>◒</b>Meal</button><button data-open-log="Insulin"><b>◇</b>Insulin</button><button data-open-log="Activity"><b>↗</b>Activity</button><button data-open-log="Ketones"><b>◉</b>Ketones</button></div></article>
           <article class="card day"><div class="card-head"><div><p class="eyebrow">Today</p><h2>Your timeline</h2></div><small id="event-count"></small></div><ul class="timeline" id="timeline"></ul></article>
         </div>
       </section>
 
       <section class="view" id="log-view">
-        <div class="intro"><p class="eyebrow">One minute or less</p><h2>Log an event</h2><p>Context helps identify patterns. Demo data stay in this browser.</p></div>
-        <div class="two-col"><form class="card form" id="event-form"><fieldset><legend>What do you want to log?</legend><div class="segments"><label><input type="radio" name="type" value="Meal" checked><span>Meal</span></label><label><input type="radio" name="type" value="Insulin"><span>Insulin</span></label><label><input type="radio" name="type" value="Activity"><span>Activity</span></label><label><input type="radio" name="type" value="Ketones"><span>Ketones</span></label><label><input type="radio" name="type" value="Symptoms"><span>Symptoms</span></label></div></fieldset><label class="field"><span id="amount-label">Carbohydrates (g)</span><input id="amount" type="number" min="0" max="300" placeholder="e.g. 45" required></label><label class="field"><span>Note (optional)</span><textarea id="note" maxlength="140" placeholder="e.g. lunch at school"></textarea></label><div class="privacy"><span>⌾</span><p><strong>Visible to you and your diabetes team</strong><br>Guardian access follows sharing settings.</p></div><button class="primary">Save entry</button></form>
+        <div class="intro"><p class="eyebrow">One minute or less</p><p>Context helps identify patterns. Demo data stay in this browser.</p></div>
+        <div class="two-col"><form class="card form" id="event-form"><fieldset><legend>What do you want to log?</legend><div class="segments"><label><input type="radio" name="type" value="Meal" checked><span>Meal</span></label><label><input type="radio" name="type" value="Insulin"><span>Insulin</span></label><label><input type="radio" name="type" value="Activity"><span>Activity</span></label><label><input type="radio" name="type" value="Ketones"><span>Ketones</span></label><label><input type="radio" name="type" value="Symptoms"><span>Symptoms</span></label></div></fieldset><label class="field"><span id="amount-label">Carbohydrates (g)</span><input id="amount" type="number" min="0" max="300" placeholder="e.g. 45" required></label><label class="field"><span>Note (optional)</span><textarea id="note" maxlength="140" placeholder="e.g. lunch at school"></textarea></label><div class="privacy"><span>⌾</span><p><strong>Demo view: you and the diabetes team</strong><br>Entries stay in this browser; sharing controls simulate preferences.</p></div><button class="primary">Save entry</button></form>
         <aside class="card safety"><p class="eyebrow">Safety</p><h3>Logging is not an emergency channel</h3><p>For vomiting, breathing difficulty, confusion or high ketones, follow your emergency plan and contact urgent medical help.</p><button class="secondary" id="sick-btn">Open sick-day steps</button></aside></div>
       </section>
 
       <section class="view" id="insights-view">
         <div class="intro"><p class="eyebrow">Last 14 days · synthetic data</p><h2>Patterns, without judgement</h2><p>Prepare questions for your team—do not change treatment from this prototype.</p></div>
-        <div class="kpis"><article><span>Time in range</span><strong>76%</strong><small>Individual target</small></article><article><span>Time below range</span><strong>2%</strong><small>3.0–3.8 mmol/L</small></article><article><span>Sensor active</span><strong>94%</strong><small>Reliable coverage</small></article><article><span>Logged events</span><strong id="logged-count">3</strong><small>Context, not compliance</small></article></div>
+        <div class="kpis"><article><span>Time in range</span><strong>76%</strong><small>Individual target</small></article><article><span>Time below range</span><strong>2%</strong><small>&lt;3.9 mmol/L (includes &lt;3.0)</small></article><article><span>Sensor active</span><strong>94%</strong><small>Reliable coverage</small></article><article><span>Logged events</span><strong id="logged-count">3</strong><small>Context, not compliance</small></article></div>
         <article class="card pattern"><div><p class="eyebrow">Possible pattern</p><h3>Glucose often rises after school lunch</h3><p>Seen on 4 of 8 school days. Discuss this observation at review.</p></div><div class="bars" aria-label="Synthetic post-lunch pattern"><i style="height:45%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:83%"></i><i style="height:61%"></i><i style="height:76%"></i></div></article>
         <article class="card export"><div><h3>Prepare for your appointment</h3><p>Download a synthetic summary.</p></div><button class="primary" id="download">Download summary</button></article>
       </section>
 
       <section class="view" id="plan-view">
         <div class="intro"><p class="eyebrow">Learn at your pace</p><h2>My care plan</h2><p>These tasks complement training with the diabetes team.</p></div>
-        <div class="two-col"><article class="card checklist"><div class="ring" id="ring"><strong id="progress">60%</strong><small>complete</small></div><div><h3>Discharge skills</h3><div id="education"></div></div></article><article class="card contacts"><p class="eyebrow">My support network</p><h3>Who to contact</h3><dl><div><dt>Routine questions</dt><dd>Diabetes team · Mon–Fri</dd></div><div><dt>Urgent advice</dt><dd>Hospital 24-hour number</dd></div><div><dt>Emergency</dt><dd>Swiss emergency services · 144</dd></div></dl><p class="fine">Demo contacts; replace with verified details.</p></article></div>
+        <div class="two-col"><article class="card checklist"><div class="ring" id="ring"><strong id="progress">60%</strong><small>self-marked</small></div><div><h3>Practice checklist</h3><div id="education"></div></div></article><article class="card contacts"><p class="eyebrow">My support network</p><h3>Who to contact</h3><dl><div><dt>Routine questions</dt><dd>Diabetes team · Mon–Fri</dd></div><div><dt>Urgent advice</dt><dd>Hospital 24-hour number</dd></div><div><dt>Emergency</dt><dd>Swiss emergency services · 144</dd></div></dl><p class="fine">Demo contacts; replace with verified details.</p></article></div>
       </section>
 
       <section class="view" id="sharing-view">
-        <div class="intro"><p class="eyebrow">You stay informed</p><h2>Sharing & privacy</h2><p>See who receives which information.</p></div>
-        <div class="sharing"><article class="card share"><b class="person">DT</b><div><h3>Diabetes team</h3><p>Glucose summaries, events, device status and care-plan progress.</p></div><label class="switch"><input type="checkbox" checked disabled><span></span><em>Required for care</em></label></article><article class="card share"><b class="person warm">PM</b><div><h3>Parent / guardian</h3><p>Urgent low/high alerts only; no meal notes or location.</p></div><label class="switch"><input id="guardian" type="checkbox" checked><span></span><em id="guardian-label">Urgent only</em></label></article><article class="card share"><b class="person blue">SC</b><div><h3>School contact</h3><p>Emergency plan only; no live glucose feed.</p></div><label class="switch"><input id="school" type="checkbox"><span></span><em id="school-label">Not shared</em></label></article></div>
-        <article class="card audit"><h3>Recent access</h3><table><thead><tr><th>Who</th><th>What</th><th>When</th></tr></thead><tbody><tr><td>Dr Keller</td><td>14-day summary</td><td>Today, 09:14</td></tr><tr><td>Sofia</td><td>Sharing settings</td><td>Yesterday, 18:22</td></tr></tbody></table></article>
+        <div class="intro"><p class="eyebrow">You stay informed</p><p>Simulated access preferences; this demo sends no data or alerts.</p></div>
+        <div class="sharing"><article class="card share"><b class="person">DT</b><div><h3>Diabetes team</h3><p>Glucose summaries, events, device status and care-plan progress.</p></div><label class="switch"><input type="checkbox" checked disabled><span></span><em>Demo team access</em></label></article><article class="card share"><b class="person warm">PM</b><div><h3>Parent / guardian</h3><p>Urgent low/high alerts only; no meal notes or location.</p></div><label class="switch"><input id="guardian" type="checkbox" checked><span></span><em id="guardian-label">Urgent only</em></label></article><article class="card share"><b class="person blue">SC</b><div><h3>School contact</h3><p>Emergency plan only; no live glucose feed.</p></div><label class="switch"><input id="school" type="checkbox"><span></span><em id="school-label">Not shared</em></label></article></div>
+        <article class="card audit"><h3>Example access log</h3><table><thead><tr><th>Who</th><th>What</th><th>When</th></tr></thead><tbody><tr><td>Dr Keller</td><td>14-day summary</td><td>Today, 09:14</td></tr><tr><td>Sofia</td><td>Sharing settings</td><td>Yesterday, 18:22</td></tr></tbody></table></article>
       </section>
 
       <section class="view" id="clinician-view">
